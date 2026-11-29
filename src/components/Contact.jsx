@@ -1,11 +1,13 @@
 import { useRef, useState } from 'react'
 import { gsap, useGSAP, goTo } from '../lib/motion'
 import Wave from './Wave'
+import MessageDialog from './MessageDialog'
 import { profile, contactSticker } from '../data'
 
 export default function Contact() {
   const root = useRef(null)
   const [copied, setCopied] = useState(false)
+  const [composing, setComposing] = useState(false)
   useGSAP(() => {
     const tl = gsap.timeline({ scrollTrigger: { trigger: root.current, start: 'top 70%' } })
     tl.from('.ct-card', { y: 80, scale: 0.94, opacity: 0, duration: 1.1 })
@@ -31,7 +33,8 @@ export default function Contact() {
               <button onClick={copy}>{copied ? 'Copied ✓' : 'Copy'}</button>
             </div>
             <div className="ct-links">
-              <a className="btn btn-white" href={`mailto:${profile.email}?subject=Hi%20Jagadesh!`}>Send an email ✉</a>
+              <button className="btn btn-white" onClick={() => setComposing(true)}>Leave a message</button>
+              <a className="btn btn-ghost" href={`mailto:${profile.email}?subject=Hi%20Jagadesh!`}>Send an email ✉</a>
               <a className="btn btn-ghost" href={profile.github} target="_blank" rel="noreferrer">GitHub ↗</a>
               <a className="btn btn-ghost" href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
             </div>
@@ -46,6 +49,7 @@ export default function Contact() {
           <button onClick={() => goTo('#top')}>Back to top ↑</button>
         </footer>
       </div>
+      <MessageDialog open={composing} onClose={() => setComposing(false)} />
     </section>
   )
 }

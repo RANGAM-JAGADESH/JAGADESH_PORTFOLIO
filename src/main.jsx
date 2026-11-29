@@ -5,6 +5,7 @@ import '@fontsource-variable/fraunces'
 import '@fontsource/caveat/500.css'
 import '@fontsource/caveat/700.css'
 import './styles/global.css'
+import './styles/messages.css'
 import App from './App.jsx'
 
 createRoot(document.getElementById('root')).render(<App />)
